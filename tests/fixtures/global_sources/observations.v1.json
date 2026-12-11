@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "observations": [
+    {
+      "endpoint_id": "sample-calendar",
+      "release_id": "2025-01",
+      "version_id": "calendar",
+      "variant_id": "en",
+      "title": "Monthly bulletin",
+      "state": "scheduled",
+      "publication_precision": "unknown",
+      "published_at": null,
+      "observed_at": "2025-02-01T08:00:00Z"
+    },
+    {
+      "endpoint_id": "sample-en",
+      "release_id": "2025-01",
+      "version_id": "first",
+      "variant_id": "en",
+      "title": "Monthly bulletin",
+      "state": "released",
+      "publication_precision": "instant",
+      "published_at": "2025-02-12T09:00:00Z",
+      "observed_at": "2025-02-12T09:01:10Z"
+    },
+    {
+      "endpoint_id": "sample-en",
+      "release_id": "2025-01",
+      "version_id": "first",
+      "variant_id": "en",
+      "title": "Monthly bulletin",
+      "state": "released",
+      "publication_precision": "instant",
+      "published_at": "2025-02-12T09:00:00Z",
+      "observed_at": "2025-02-12T09:02:00Z"
+    },
+    {
+      "endpoint_id": "sample-fr",
+      "release_id": "2025-01",
+      "version_id": "first",
+      "variant_id": "fr",
+      "title": "Bulletin mensuel",
+      "state": "released",
+      "publication_precision": "instant",
+      "published_at": "2025-02-13T10:00:00+01:00",
+      "observed_at": "2025-02-13T09:01:00Z"
+    },
+    {
+      "endpoint_id": "sample-en",
+      "release_id": "2025-01",
+      "version_id": "corrected",
+      "variant_id": "en",
+      "title": "Monthly bulletin",
+      "state": "released",
+      "publication_precision": "instant",
+      "published_at": "2025-02-14T09:30:00Z",
+      "observed_at": "2025-02-14T09:30:15Z"
+    },
+    {
+      "endpoint_id": "sample-en",
+      "release_id": "2025-02",
+      "version_id": "first",
+      "variant_id": "en",
+      "title": "Monthly bulletin",
+      "state": "released",
+      "publication_precision": "day",
+      "published_at": "2025-03-11",
+      "observed_at": "2025-03-11T13:00:00Z"
+    },
+    {
+      "endpoint_id": "sample-en",
+      "release_id": "2025-q1-special",
+      "version_id": "first",
+      "variant_id": "en",
+      "title": "Monthly bulletin",
+      "state": "released",
+      "publication_precision": "unknown",
+      "published_at": null,
+      "observed_at": "2025-03-11T14:00:00Z"
+    }
+  ]
+}
