@@ -26,3 +26,8 @@ outputs/*.png
 scripts/**/*.png
 scripts/**/*.pkl
 *.pkl
+
+# News module runtime artifacts (SQLite db, run lock, run logs)
+data/news/
+outputs/news/
+data/news-desk/

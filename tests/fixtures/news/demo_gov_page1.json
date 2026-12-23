@@ -1,0 +1,38 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "searchVO": {
+  "listVO": [
+   {
+    "id": "17",
+    "title": "电池行业申报办法将于7月1日施行",
+    "puborg": "示例产业主管部门",
+    "pcode": "示例发〔2026〕17号",
+    "pubtime": 1781487000000,
+    "pubtimeStr": "2026.06.15",
+    "url": "https://demo-gov.example/releases/17",
+    "summary": "示例产业主管部门发布电池行业申报办法，自7月1日起适用于全行业。"
+   },
+   {
+    "id": "18",
+    "title": "某明星演唱会将在下月举办",
+    "puborg": "示例文化中心",
+    "pcode": "",
+    "pubtime": 1781402400000,
+    "pubtimeStr": "2026.06.14",
+    "url": "https://demo-gov.example/releases/18",
+    "summary": "知名歌手将举办巡回演唱会。"
+   },
+   {
+    "id": "19",
+    "title": "关于开展统计督察的通知",
+    "puborg": "示例统计部门",
+    "pcode": "示例统发〔2026〕9号",
+    "pubtime": 1781395200000,
+    "pubtimeStr": "2026.06.14",
+    "url": "https://demo-gov.example/releases/19",
+    "summary": "为加强统计工作，决定开展统计督察。"
+   }
+  ]
+ }
+}

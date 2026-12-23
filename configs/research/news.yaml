@@ -1,0 +1,127 @@
+# 政府与财经新闻抓取模块 · 主配置（对应 handover/RESEARCH_NEWS_AGENT.md）
+# rules_version 变更 = 板块判据或评分规则变更；同版本下同正文+同 as_of 必须复算出同分。
+rules_version: v1
+category: research
+default_timezone: Asia/Shanghai
+
+run:
+  storage_db: data/news/news.sqlite3
+  lock_file: data/news/news.lock
+  run_log_dir: outputs/news/runs
+  overlap_hours: 48            # 每次回看重叠窗口，补迟到稿与更正稿
+  max_pages_per_source: 3      # 来源入口内分页上限
+  page_size: 20
+  min_interval_s: 2.0          # 同源请求最小间隔（限流）
+  request_timeout_s: 20
+  max_retries: 2
+  retry_base_wait_s: 2.0
+  lock_stale_seconds: 3600     # 遗留锁可接管的最小年龄
+  decode_mojibake_ratio: 0.02  # 替换字符占比超过该值判为乱码
+
+# 板块判据与裁决顺序（可扩展；名称唯一）
+sections:
+  - name: 产业政策
+    title_signals: [行业, 产业, 准入, 补贴, 规划, 目录, 试点, 产能, 行业标准, 领域]
+    body_signals: [全行业, 行业准入, 行业规范, 行业管理, 产业政策, 行业发展, 适用行业]
+  - name: 宏观政策
+    title_signals: [货币政策, 财政政策, 税收, 利率, 存款准备金, 降准, 降息, 国民经济, 宏观经济, CPI, GDP, PMI, 通胀, 外汇]
+    body_signals: [全国, 跨行业, 国民经济, 宏观调控, 经济数据, 货币供应, 社会融资]
+  - name: 资本市场
+    title_signals: [证券, 发行制度, 交易机制, 上市规则, 退市, 注册制, 交易所, 再融资, 减持, 债市, 全市场]
+    body_signals: [市场制度, 交易规则, 发行条件, 投资者适当性, 市场基础设施, 全市场]
+  - name: 企业新闻
+    title_signals: [公司, 集团, 业绩, 财报, 发债, 融资, 并购, 收购, 回购, 中标, 投产, 股权激励]
+    body_signals: [营业收入, 净利润, 年报, 季报, 董事会, 股东大会, 经营范围]
+  - name: 其他研究
+    title_signals: []
+    body_signals: []
+    fallback: true
+
+# 并列候选时的裁决顺序（默认：产业政策 → 宏观政策 → 资本市场 → 企业新闻）
+tie_break_order: [产业政策, 宏观政策, 资本市场, 企业新闻]
+
+classification:
+  # 相关性底线：无任何线索命中的稿件按无关稿筛除（不生成占位 item）
+  relevance_cues: [政策, 部, 委, 监管, 行业, 市场, 公司, 银行, 央行, 财政, 货币, 证券, 基金, 上市, 融资, 投资, 经济, 金融, 债, 国务院, 规划, 准入, 补贴, 数据, 股, 业绩, 财报, 交易所, 发改, ministry, commission, bank, corp, inc, ltd, company, market, fiscal, monetary, economy]
+  # 分类规则：自上而下首个命中生效；title 任一线索命中且 body 任一线索命中
+  rules:
+    - rule_id: R1-market-system
+      when_section: 资本市场
+      title_any: [发行制度, 交易机制, 上市规则, 退市, 注册制, 全市场, 债市, 市场制度, 交易规则, 再融资规则, 减持规则]
+      body_any: [市场, 制度, 规则, 机制, 投资者, 交易所, 全市场]
+    - rule_id: R2-industry-policy
+      when_section: 产业政策
+      title_any: [办法, 条例, 规定, 通知, 意见, 方案, 目录, 标准, 准入, 规划, 补贴, 试点, 行业, 产业]
+      body_any: [部, 委, 局, 办公厅, 国务院, 主管, 行业, 产业, 企业, 公司]
+    - rule_id: R3-macro-policy
+      when_section: 宏观政策
+      title_any: [货币政策, 财政政策, 税收, 利率, 存款准备金, 降准, 降息, 国民经济, 宏观经济, CPI, GDP, PMI, 通胀, 外汇, 央行, 财政部, 发改委]
+      body_any: [全国, 经济, 货币, 财政, 税, 利率, 通胀, 数据, 政策]
+    - rule_id: R4-company-news
+      when_section: 企业新闻
+      title_any: [业绩, 财报, 发债, 融资, 并购, 收购, 回购, 中标, 投产, 开设, 开通, 启动, 推出, 签约, 增持, 减持, 营收]
+      body_any: [公司, 集团, 股份, 有限, 银行, 控股]
+  # 影响范围 I：显式范围词优先于板块默认档
+  scope_tiers:
+    "1.0": [全经济, 全国, 国民经济, 跨行业, 全市场, 所有行业, 各行业, nationwide, economy-wide, market-wide, across the country]
+    "0.5": [全行业, 整个行业, 行业, 产业, 全省, 全市, 区域, 地区, industry-wide, sector-wide, sector, industry]
+    "0.25": []
+  scope_defaults: {"宏观政策": "1.0", "资本市场": "1.0", "产业政策": "0.5", "企业新闻": "0.25", "其他研究": "0"}
+
+scoring:
+  weights: {impact: "0.45", completeness: "0.35", freshness: "0.20"}
+  completeness:
+    named_entity_cues: [部, 委, 局, 办公厅, 国务院, 省政府, 市政府, 委员会, 银行, 公司, 集团, 股份, 控股, 交易所, 总署, 总局, ministry, commission, corp, inc, ltd, company, group, bank, rail, authority, department]
+    action_verbs: [发布, 印发, 公布, 实施, 施行, 出台, 开展, 批准, 修订, 通过, 下发, 宣布, 上调, 下调, 推出, 开设, 开通, 启动, 披露, 计划, 决定, 同意, 核准, issues, publishes, releases, opens, opened, launches, launched, announces, announced, unveils, starts, plans, approves]
+    detail_patterns:
+      - "\\d{4}\\s*年\\s*\\d{1,2}\\s*月(\\s*\\d{1,2}\\s*日)?"
+      - "\\d{1,2}\\s*月\\s*\\d{1,2}\\s*日"
+      - "(生效|施行|起施行)"
+      - "[〔(]\\d{4}[〕)]\\s*\\d+\\s*号"
+      - "第\\s*\\d+\\s*号"
+      - "\\d+(\\.\\d+)?\\s*(亿元|万元|亿|万|%|个百分点|个|艘|辆|笔|项|家|人|次|吨|千瓦|股)"
+      - "\\d+\\s+(?:[a-zA-Z]+\\s?){1,3}"
+  freshness: {tier1_hours: 24, tier2_hours: 72}
+
+sources:
+  - source_id: gov-cn-policy
+    display_name: 中国政府网政策库
+    adapter: gov_policy
+    entry: https://sousuo.www.gov.cn/search-gov/data
+    params:
+      t: zhengcelibrary_gw
+      timetype: timeqb
+      sort: pubtime
+      sortType: 1
+      n: 20
+    timezone: Asia/Shanghai
+    timezone_trusted: true
+    language: zh
+    enabled: true
+    fetch_detail: true          # 列表 summary 只是导语，正文须读详情页
+    detail_content_selectors: ['id="UCAP-CONTENT"', 'class="pages_content"', "pages_content", "UCAP-CONTENT"]
+    detail_allowed_hosts: [www.gov.cn, gov.cn]
+    min_interval_s: 2.0
+  - source_id: news-sina-7x24
+    display_name: 新浪财经7x24快讯
+    adapter: sina_7x24
+    entry: https://zhibo.sina.com.cn/api/zhibo/feed
+    params:
+      zhibo_id: "152"
+      page_size: 50
+    timezone: Asia/Shanghai
+    timezone_trusted: true      # create_time 为北京时间（无偏移），按来源时区补全
+    language: zh
+    enabled: true
+    fetch_detail: false         # 快讯全文在 rich_text 内
+    min_interval_s: 1.0
+  - source_id: rss-generic
+    display_name: 通用RSS示例（未启用）
+    adapter: rss
+    entry: https://example.org/feed.xml
+    timezone: Asia/Shanghai
+    timezone_trusted: false
+    language: zh
+    enabled: false
+    fetch_detail: false
+    min_interval_s: 2.0
