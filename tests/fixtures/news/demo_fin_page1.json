@@ -1,0 +1,23 @@
+{
+ "result": {
+  "status": {
+   "code": 0,
+   "msg": "OK"
+  },
+  "timestamp": "Mon Jun 15 12:00:00 +0800 2026",
+  "data": {
+   "feed": {
+    "list": [
+     {
+      "id": 81,
+      "zhibo_id": "demo",
+      "type": 0,
+      "rich_text": "【Example Rail opens a second depot】Example Rail opened its second depot, adding 20 service bays.",
+      "date": "2026-06-14",
+      "docurl": "https://demo-fin.example/news/81"
+     }
+    ]
+   }
+  }
+ }
+}

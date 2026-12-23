@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News Desk · Quant Agent</title>
+  <link rel="stylesheet" href="/desk.css">
+  <script src="/desk.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Quant Agent</span></div>
+    <label class="mode" for="corpus">Corpus
+      <select id="corpus" disabled>
+        <option value="official">Official Releases</option>
+        <option value="demo">Demo Fixtures</option>
+      </select>
+    </label>
+  </header>
+  <main class="shell">
+    <div class="heading">
+      <div><h1>News Desk</h1><p id="coverage">Loading coverage…</p></div>
+      <button id="refresh" class="primary" disabled>Refresh selected sources</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <div class="workspace">
+      <aside class="sidebar">
+        <h2>News blocks</h2>
+        <nav id="blocks" aria-label="News blocks"></nav>
+        <fieldset><legend>Sources</legend><div id="sources"></div></fieldset>
+        <fieldset>
+          <legend>Reading privacy</legend>
+          <label class="option"><input type="checkbox" id="consent" disabled> Record reads and run analysis</label>
+          <button id="delete" class="quiet" disabled>Delete personal data</button>
+        </fieldset>
+      </aside>
+      <section class="feed" aria-labelledby="block-title">
+        <div class="panel-head"><h2 id="block-title">Global News</h2><span id="count"></span></div>
+        <form id="search-form">
+          <label for="search">Search articles</label>
+          <div><input id="search" type="search" maxlength="160" placeholder="Title or keywords"><button>Search</button></div>
+        </form>
+        <div class="filters">
+          <label for="region">Region<select id="region"></select></label>
+          <label for="language">Language<select id="language"></select></label>
+          <label for="source-filter">Source<select id="source-filter"></select></label>
+          <label for="topic" hidden>Feed topic<select id="topic"></select></label>
+        </div>
+        <div id="articles"></div>
+      </section>
+      <section class="reader" aria-label="Article reader" id="reader">
+        <p class="placeholder">Select a headline to read it and inspect its score.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

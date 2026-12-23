@@ -1,0 +1,10 @@
+{
+  "version": "news-desk-review-v1",
+  "criteria_version": "official-release-relevance-v1",
+  "top_k": 10,
+  "min_holdout_weeks": 4,
+  "holdout_weeks": 8,
+  "min_coverage": 1.0,
+  "min_maturity_days": 7,
+  "candidate": "publication-recency-v1"
+}

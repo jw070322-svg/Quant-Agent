@@ -1,0 +1,8 @@
+{
+  "https://demo-gov.example/api?t=zhengcelibrary_gw&p=1&n=20": "demo_gov_page1.json",
+  "https://demo-gov.example/api?t=zhengcelibrary_gw&p=2&n=20": "demo_gov_page2.json",
+  "https://demo-gov.example/releases/17": "demo_gov_detail_17.html",
+  "https://demo-gov.example/releases/18": "demo_gov_detail_18.html",
+  "https://demo-fin.example/feed?zhibo_id=demo&page=1": "demo_fin_page1.json",
+  "https://demo-fin.example/feed?zhibo_id=demo&page=2": "demo_fin_page2.json"
+}

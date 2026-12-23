@@ -1,0 +1,108 @@
+{
+  "status": "research_only",
+  "as_of": "2026-12-22",
+  "note": "Officially documented or visible candidate access paths; not automatically requested, enrolled, or certified. Shared origin/upstream can fail together. Parser, release identity, freshness, rate limits and terms require isolated verification before activation.",
+  "publishers": [
+    {
+      "id": "fed",
+      "candidates": [
+        {
+          "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+          "path": "All Press Releases RSS listed in official feed directory",
+          "coverage": "monetary, banking regulation, enforcement candidate",
+          "dependency": "same publisher origin; no transport independence established"
+        },
+        {
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+          "path": "official press release index",
+          "coverage": "same categories, subject to filtering",
+          "dependency": "same origin"
+        }
+      ]
+    },
+    {
+      "id": "bls",
+      "candidates": [
+        {
+          "url": "https://www.bls.gov/about-bls/dissemination.htm",
+          "path": "official news email alerts, published policy and social accounts",
+          "coverage": "Employment Situation and CPI candidate",
+          "dependency": "email is distinct delivery mode; signup/permissions and timeliness not verified; existing Bluesky remains only enrolled backup"
+        }
+      ]
+    },
+    {
+      "id": "ecb",
+      "candidates": [
+        {
+          "url": "https://www.ecb.europa.eu/home/html/rss.en.html",
+          "path": "statistical press releases feed listed",
+          "coverage": "partial only; not full central-bank press coverage",
+          "dependency": "same origin"
+        },
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
+          "path": "official press publications index",
+          "coverage": "press candidate; public list not rendered in search observation",
+          "dependency": "same origin; no independent coverage established"
+        }
+      ]
+    },
+    {
+      "id": "statcan",
+      "candidates": [
+        {
+          "url": "https://www.statcan.gc.ca/en/the-daily/next-chapter",
+          "path": "announced modernized Daily publication and URL migration",
+          "coverage": "labour releases candidate after migration",
+          "dependency": "migration pending; no automatic switch"
+        }
+      ]
+    },
+    {
+      "id": "rba",
+      "candidates": [
+        {
+          "url": "https://www.rba.gov.au/media-releases/",
+          "path": "official media release index",
+          "coverage": "same policy/media release family",
+          "dependency": "same origin; independent format only"
+        }
+      ]
+    },
+    {
+      "id": "fao",
+      "candidates": [
+        {
+          "url": "https://www.fao.org/newsroom/en",
+          "path": "official newsroom listing",
+          "coverage": "FAO newsroom candidate",
+          "dependency": "same origin; exact overlap requires test"
+        }
+      ]
+    },
+    {
+      "id": "hkma",
+      "candidates": [
+        {
+          "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/",
+          "path": "official English releases page",
+          "coverage": "English release candidate; Chinese parity not assumed",
+          "dependency": "website host vs API host, shared publisher; independence unproven"
+        }
+      ]
+    },
+    {
+      "id": "ons",
+      "candidates": [
+        {
+          "url": "https://www.ons.gov.uk/releasecalendar?release-type=type-published",
+          "path": "published release calendar view",
+          "coverage": "published releases only; not upcoming calendar entries",
+          "dependency": "ONS documents UI migrated to Search API, so shared backend likely",
+          "evidence": "https://developer.ons.gov.uk/retirement/"
+        }
+      ]
+    }
+  ]
+}
