@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "example-issuer",
+      "publisher": "Example Statistics Office (fictional)",
+      "region": "Example",
+      "documentation": "https://issuer.example/about"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "sample-en",
+      "family_id": "example-issuer",
+      "url": "https://issuer.example/en",
+      "kind": "release",
+      "status": "candidate"
+    },
+    {
+      "id": "sample-fr",
+      "family_id": "example-issuer",
+      "url": "https://issuer.example/fr",
+      "kind": "release",
+      "status": "candidate"
+    },
+    {
+      "id": "sample-calendar",
+      "family_id": "example-issuer",
+      "url": "https://issuer.example/calendar",
+      "kind": "calendar",
+      "status": "candidate"
+    }
+  ]
+}

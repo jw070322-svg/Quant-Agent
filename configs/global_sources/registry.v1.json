@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "au-abs",
+      "publisher": "Australian Bureau of Statistics",
+      "region": "Oceania",
+      "documentation": "https://www.abs.gov.au/statistics/application-programming-interfaces-apis/indicator-api"
+    },
+    {
+      "id": "au-rba",
+      "publisher": "Reserve Bank of Australia",
+      "region": "Oceania",
+      "documentation": "https://www.rba.gov.au/updates/rss-feeds.html"
+    },
+    {
+      "id": "br-bcb",
+      "publisher": "Banco Central do Brasil",
+      "region": "Brazil",
+      "documentation": "https://opendata.bcb.gov.br/pt_PT/dataset/american-dollar-bid-and-offer-daily-rates"
+    },
+    {
+      "id": "br-ibge",
+      "publisher": "IBGE",
+      "region": "Brazil",
+      "documentation": "https://www.ibge.gov.br/calendario-de-divulgacoes-do-ibge.html"
+    },
+    {
+      "id": "ca-boc",
+      "publisher": "Bank of Canada",
+      "region": "Canada",
+      "documentation": "https://www.bankofcanada.ca/valet/docs"
+    },
+    {
+      "id": "ca-statcan",
+      "publisher": "Statistics Canada",
+      "region": "Canada",
+      "documentation": "https://www.statcan.gc.ca/en/developers/wds/user-guide"
+    },
+    {
+      "id": "ch-snb",
+      "publisher": "Swiss National Bank",
+      "region": "Switzerland",
+      "documentation": "https://www.snb.ch/en/services-events/digital-services"
+    },
+    {
+      "id": "cn-nbs",
+      "publisher": "National Bureau of Statistics of China",
+      "region": "E Asia",
+      "documentation": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html"
+    },
+    {
+      "id": "de-destatis",
+      "publisher": "Destatis",
+      "region": "Germany",
+      "documentation": "https://www.destatis.de/EN/Service/OpenData/api-webservice.html"
+    },
+    {
+      "id": "eu-ecb",
+      "publisher": "European Central Bank",
+      "region": "Euro area",
+      "documentation": "https://www.ecb.europa.eu/home/html/rss.en.html"
+    },
+    {
+      "id": "eu-eurostat",
+      "publisher": "Eurostat",
+      "region": "EU",
+      "documentation": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-introduction"
+    },
+    {
+      "id": "fr-insee",
+      "publisher": "INSEE",
+      "region": "France",
+      "documentation": "https://www.insee.fr/en/information/2868055"
+    },
+    {
+      "id": "hk-csd",
+      "publisher": "Hong Kong Census and Statistics Department",
+      "region": "E Asia",
+      "documentation": "https://www.censtatd.gov.hk/en/API_Guide.html"
+    },
+    {
+      "id": "hk-hkma",
+      "publisher": "Hong Kong Monetary Authority",
+      "region": "E Asia",
+      "documentation": "https://apidocs.hkma.gov.hk/documentation/press-releases/"
+    },
+    {
+      "id": "id-bmkg",
+      "publisher": "Indonesia Meteorology, Climatology and Geophysics Agency",
+      "region": "SE Asia",
+      "documentation": "https://data.bmkg.go.id/gempabumi/"
+    },
+    {
+      "id": "id-bps",
+      "publisher": "BPS Statistics Indonesia",
+      "region": "SE Asia",
+      "documentation": "https://webapi.bps.go.id/documentation/"
+    },
+    {
+      "id": "il-boi",
+      "publisher": "Bank of Israel",
+      "region": "Middle East",
+      "documentation": "https://boi.org.il/media/zodneksc/extracting-series-from-the-new-series-database-representative-exchange-rates-example.pdf"
+    },
+    {
+      "id": "in-rbi",
+      "publisher": "Reserve Bank of India",
+      "region": "S Asia",
+      "documentation": "https://rbi.org.in/Scripts/rss.aspx"
+    },
+    {
+      "id": "int-bis",
+      "publisher": "Bank for International Settlements",
+      "region": "Multilateral",
+      "documentation": "https://data.bis.org/help/tools"
+    },
+    {
+      "id": "int-fao",
+      "publisher": "Food and Agriculture Organization",
+      "region": "Multilateral",
+      "documentation": "https://www.fao.org/newsroom/en"
+    },
+    {
+      "id": "int-imf",
+      "publisher": "IMF",
+      "region": "Multilateral",
+      "documentation": "https://data.imf.org/en/Resource-Pages/IMF-API"
+    },
+    {
+      "id": "int-wb",
+      "publisher": "World Bank",
+      "region": "Multilateral",
+      "documentation": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "id": "jp-boj",
+      "publisher": "Bank of Japan",
+      "region": "E Asia",
+      "documentation": "https://www.boj.or.jp/en/statistics/outline/notice_2026/not260218a.htm"
+    },
+    {
+      "id": "jp-sbj",
+      "publisher": "Statistics Bureau of Japan",
+      "region": "E Asia",
+      "documentation": "https://www.e-stat.go.jp/api/en/api-info"
+    },
+    {
+      "id": "ke-cbk",
+      "publisher": "Central Bank of Kenya",
+      "region": "Africa",
+      "documentation": "https://centralbank.go.ke/publications/releases/weekly-bulletin/"
+    },
+    {
+      "id": "kr-bok",
+      "publisher": "Bank of Korea",
+      "region": "E Asia",
+      "documentation": "https://ecos.bok.or.kr/api/"
+    },
+    {
+      "id": "my-bnm",
+      "publisher": "Bank Negara Malaysia",
+      "region": "SE Asia",
+      "documentation": "https://data.bnm.gov.my/openapi/v2/currency-converter"
+    },
+    {
+      "id": "my-dosm",
+      "publisher": "Department of Statistics Malaysia",
+      "region": "SE Asia",
+      "documentation": "https://open.dosm.gov.my/data-catalogue/arc_dosm"
+    },
+    {
+      "id": "no-norges",
+      "publisher": "Norges Bank",
+      "region": "Norway",
+      "documentation": "https://www.norges-bank.no/en/topics/Statistics/open-data/"
+    },
+    {
+      "id": "nz-geonet",
+      "publisher": "GeoNet / Earth Sciences NZ",
+      "region": "Oceania",
+      "documentation": "https://api.geonet.org.nz/"
+    },
+    {
+      "id": "nz-snz",
+      "publisher": "Stats NZ",
+      "region": "Oceania",
+      "documentation": "https://www.stats.govt.nz/release-calendar/"
+    },
+    {
+      "id": "sa-gastat",
+      "publisher": "Saudi General Authority for Statistics",
+      "region": "Middle East",
+      "documentation": "https://www.stats.gov.sa/en/statistical-calendar-releases"
+    },
+    {
+      "id": "sg-dos",
+      "publisher": "Singapore Department of Statistics",
+      "region": "SE Asia",
+      "documentation": "https://tablebuilder.singstat.gov.sg/view-api/for-developers/test"
+    },
+    {
+      "id": "uk-boe",
+      "publisher": "Bank of England",
+      "region": "UK",
+      "documentation": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+      "id": "uk-ons",
+      "publisher": "Office for National Statistics",
+      "region": "UK",
+      "documentation": "https://developer.ons.gov.uk/search/"
+    },
+    {
+      "id": "us-bea",
+      "publisher": "Bureau of Economic Analysis",
+      "region": "US",
+      "documentation": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "us-bls",
+      "publisher": "Bureau of Labor Statistics",
+      "region": "US",
+      "documentation": "https://www.bls.gov/help/hlp_rss.htm"
+    },
+    {
+      "id": "us-census",
+      "publisher": "Census Bureau",
+      "region": "US",
+      "documentation": "https://www.census.gov/about/contact-us/feeds.html"
+    },
+    {
+      "id": "us-eia",
+      "publisher": "Energy Information Administration",
+      "region": "US",
+      "documentation": "https://ir.eia.gov/"
+    },
+    {
+      "id": "us-frb",
+      "publisher": "Federal Reserve Board",
+      "region": "US",
+      "documentation": "https://www.federalreserve.gov/feeds/feeds.htm"
+    },
+    {
+      "id": "us-nass",
+      "publisher": "USDA National Agricultural Statistics Service",
+      "region": "US",
+      "documentation": "https://data.nass.usda.gov/Quick_Stats/JSON/index.php"
+    },
+    {
+      "id": "us-sec",
+      "publisher": "SEC EDGAR",
+      "region": "US",
+      "documentation": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    {
+      "id": "us-treas",
+      "publisher": "Treasury Fiscal Service",
+      "region": "US",
+      "documentation": "https://fiscaldata.treasury.gov/api-documentation/"
+    },
+    {
+      "id": "za-sarb",
+      "publisher": "South African Reserve Bank",
+      "region": "Africa",
+      "documentation": "https://www.resbank.co.za/en/home/what-we-do/statistics/releases"
+    },
+    {
+      "id": "za-stat",
+      "publisher": "Statistics South Africa",
+      "region": "Africa",
+      "documentation": "https://www.statssa.gov.za/?page_id=1874"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "bls-latest",
+      "family_id": "us-bls",
+      "url": "https://www.bls.gov/feed/bls_latest.rss",
+      "kind": "release",
+      "status": "candidate"
+    },
+    {
+      "id": "dosm-calendar",
+      "family_id": "my-dosm",
+      "url": "https://open.dosm.gov.my/data-catalogue/arc_dosm",
+      "kind": "calendar",
+      "status": "candidate"
+    },
+    {
+      "id": "fed-monetary",
+      "family_id": "us-frb",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "kind": "release",
+      "status": "candidate"
+    },
+    {
+      "id": "hkma-en",
+      "family_id": "hk-hkma",
+      "url": "https://api.hkma.gov.hk/public/press-releases?lang=en&pagesize=50",
+      "kind": "release",
+      "status": "candidate"
+    },
+    {
+      "id": "hkma-tc",
+      "family_id": "hk-hkma",
+      "url": "https://api.hkma.gov.hk/public/press-releases?lang=tc&pagesize=50",
+      "kind": "release",
+      "status": "candidate"
+    }
+  ]
+}
