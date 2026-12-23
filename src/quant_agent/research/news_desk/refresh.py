@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from .official import OFFICIAL, REGISTRY_VERSION, SOURCE_BUDGET, collect_official
 from .store import START_RETENTION, Store
+from .resilience import prioritize_due
 
 SCHEDULED_SOURCES = ("fed-monetary", "ecb-press", "statcan-labour", "rba-media", "fao-news",
                      "hkma-en", "hkma-tc", "ons-published", "fed-bcreg", "bls-empsit",
@@ -105,7 +106,8 @@ def run_refresh(store, selected, *, mode="manual", resume=False, fetch=None, ori
         current = {row["id"]: row for row in store.sources("official")}
         due, skipped = eligible_sources(selected, current, store.clock(), mode=mode, resume=resume)
         # A source the last round's budget put off goes first, so the tail of the list is never starved.
-        due.sort(key=lambda source_id: not current[source_id].get("last_deferred"))
+        due = (prioritize_due(due, current) if mode == "scheduled" else
+               sorted(due, key=lambda source_id: not current[source_id].get("last_deferred")))
         return current, due, skipped
 
     start = store.begin_start(origin, mode, selected)
@@ -136,7 +138,9 @@ def run_refresh(store, selected, *, mode="manual", resume=False, fetch=None, ori
                     store.mark(source_id, stage, monotonic() - began)
 
             try:
-                for source_id in due:
+                remaining = list(due)
+                while remaining:
+                    source_id = remaining.pop(0)
                     if source_id in store.disabled_sources():
                         result["skipped"][source_id] = "policy_disabled"
                         continue
@@ -157,6 +161,9 @@ def run_refresh(store, selected, *, mode="manual", resume=False, fetch=None, ori
                     saved = store.ingest(items, statuses, run=run)
                     result["added"] += saved["added"]
                     result["sources"].update(saved["sources"])
+                    current[source_id] = saved["sources"][source_id]
+                    if mode == "scheduled" and status["status"] == "failed":
+                        remaining = prioritize_due(remaining, current)
                 failures = sum(status["status"] == "failed" for status in result["sources"].values())
                 attempted = len(result["sources"])
                 result["status"] = ("skipped" if not attempted else "failed" if failures == attempted

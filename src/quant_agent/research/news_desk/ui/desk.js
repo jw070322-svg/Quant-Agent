@@ -33,6 +33,11 @@ function showStatus(message) {
 }
 
 function cachedLabel(source) {
+  if (source.route_health && source.last_valid_observation != null) {
+    const health = source.route_health;
+    if (health.observation !== 'recent' || !['ok', 'empty'].includes(health.availability))
+      return ' | Cached / not current';
+  }
   return source.status === 'failed' && source.last_valid_observation != null ? ' · Cached' : '';
 }
 
@@ -76,6 +81,11 @@ async function state() {
     description.append(element('small', source.region + ' · ' + (source.languages || [source.language])
       .map(languageLabel).join(' / ') + ' · ' + status + cachedLabel(source)));
     if (source.coverage) description.append(element('small', source.coverage));
+    if (source.route_health) {
+      const health = source.route_health;
+      const roles = health.groups.map(group => group.family.replaceAll('_', ' ') + ' (' + group.role + ')');
+      description.append(element('small', 'Route: ' + roles.join(', ') + ' | Observation: ' + health.observation));
+    }
     if (source.terms) description.append(sourceLink('Publisher reuse terms', source.terms));
     if (source.last_attempt) description.append(element('small', 'Last attempt ' + date(source.last_attempt)));
     if (source.last_valid_observation) {
@@ -98,10 +108,15 @@ async function state() {
   }));
   const isOfficial = cache.corpus === 'official';
   const covered = isOfficial ? cache.sources : cache.sources.filter(source => source.status === 'ok');
+  const groups = isOfficial && cache.route_matrix
+    ? Object.values(cache.route_matrix.publishers).flatMap(publisher => Object.values(publisher.coverage))
+    : [];
+  const reachable = groups.filter(group => group.reachable_routes.length).length;
   const regions = [...new Set(covered.map(source => source.region).filter(region => region !== 'Unspecified'))];
   const languages = [...new Set(covered.flatMap(source => (source.languages || [source.language]).map(languageLabel)))];
   $('coverage').textContent = isOfficial
     ? 'Official release headlines · ' + regions.join(', ') + ' · ' + languages.join(', ') +
+      (groups.length ? ' | Route coverage ' + reachable + '/' + groups.length + ' families (release arrival unverified)' : '') +
       (cache.last_sync ? ' · Latest ' + cache.last_sync.mode + ' sync ' + date(cache.last_sync.started) : '')
     : covered.length
     ? covered.length + ' fixture sources · ' + (regions.join(', ') || 'Region unspecified') + ' · ' + languages.join(', ')

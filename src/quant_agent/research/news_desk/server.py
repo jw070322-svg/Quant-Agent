@@ -11,6 +11,7 @@ import webbrowser
 
 from .fixtures import BLOCKS, collect
 from .refresh import run_refresh
+from .resilience import route_matrix
 from .store import CATALOG
 from .worker import Worker, citation, evaluate
 
@@ -98,6 +99,9 @@ class Handler(BaseHTTPRequestHandler):
                      "blocks": BLOCKS, "consent": store.consent(), "corpus": corpus}
             if corpus == "official":
                 state["last_sync"] = store.automation_status()
+                state["route_matrix"] = route_matrix(state["sources"], store.clock())
+                for source in state["sources"]:
+                    source["route_health"] = state["route_matrix"]["routes"][source["id"]]
             self.send(state)
         elif path == "/api/v1/articles":
             block = query.get("block", ["global"])[0]
