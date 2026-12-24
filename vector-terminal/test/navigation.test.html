@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><title>Dashboard navigation regression</title>
+<h1>Dashboard navigation regression</h1><pre id="result">Running…</pre>
+<iframe title="Isolated paper session" style="width:100%;height:65vh"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+frame.onload=()=>{
+  const doc=frame.contentDocument, passed=[];
+  function click(selector){
+    const element=doc.querySelector(selector);
+    if(!element||!element.getClientRects().length)throw Error('Missing visible control '+selector);
+    element.click();
+  }
+  function check(selector,title){
+    click(selector);
+    const actual=doc.querySelector('dialog[open] h2')?.textContent;
+    if(actual!==title)throw Error(selector+' expected '+title+', received '+actual);
+    passed.push(title);
+  }
+  function close(){click('[data-action="close"]')}
+  try{
+    for(const [selector,title] of [
+      ['#metrics button:nth-child(1)','Session performance'],
+      ['#metrics button:nth-child(2)','Net asset valuation'],
+      ['#metrics button:nth-child(3)','Exposure by position'],
+      ['#metrics button:nth-child(4)','Execution health'],
+      ['#account','Account overview'],['.avatar','Simulation settings'],
+      ['#riskicon','Account risk limit'],['#bell','Risk notifications'],['.alertcard','Exposure review']
+    ]){check(selector,title);close()}
+    check('.ticker','NVDA quote');
+    check('dialog [data-row="p0"]','NVDA');close();
+    click('[data-tab="Positions"]');check('#table [data-row="p0"]','NVDA');close();
+    for(const [page,title] of [['Strategies','Strategy management'],['Activity','Trading activity'],['Overview','Trading overview']]){
+      click('[data-nav="'+page+'"]');
+      if(doc.querySelector('h1').textContent!==title)throw Error('Wrong page for '+page);
+      passed.push(title);
+    }
+    document.querySelector('#result').textContent='PASS · '+passed.length+' checks\n'+passed.join('\n');
+  }catch(error){document.querySelector('#result').textContent='FAIL · '+error.message}
+};
+frame.src='../src/?mode=replay';
+</script>
+</html>

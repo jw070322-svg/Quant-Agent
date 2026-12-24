@@ -1,0 +1,37 @@
+.tasks-header{justify-content:space-between;min-height:66px;height:auto;padding-block:12px}
+.tasks-header a,.tasks-main a{color:var(--orange);text-underline-offset:4px}
+.tasks-main{max-width:1100px;padding-bottom:48px}
+.tasks-pagehead,.task-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tasks-eyebrow,.tasks-intro,.task-meta,.task-description,.task-run-time{color:var(--muted)}
+.tasks-eyebrow{font-size:.82rem}
+.tasks-intro{margin:12px 0 22px}
+.tasks-readonly,.task-status,.task-stale{border:1px solid var(--line);border-radius:5px;padding:4px 8px;font-size:.79rem;font-weight:650}
+.tasks-readonly,.task-status[data-state="missing"],.task-status[data-state="loading"]{color:var(--muted)}
+.task-status[data-state="passed"]{color:var(--green)}
+.task-status[data-state="failed"],.task-status[data-state="invalid"]{color:var(--red)}
+.task-status[data-state="blocked"],.task-status[data-state="unavailable"],.task-stale{color:var(--orange)}
+.task-filters{width:auto;height:auto;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.task-filters a{border:1px solid var(--line);border-radius:5px;padding:6px 10px;text-decoration:none;color:var(--muted)}
+.task-filters a[aria-current="page"]{border-color:var(--orange);color:var(--ink)}
+.task-list,.task-checks{list-style:none;padding:0;margin:0}
+.task-list{display:grid;gap:10px}
+.task-row,.task-card,.task-run{min-width:0;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:15px 17px}
+.task-row h2{margin-bottom:5px}
+.task-meta{font-size:.82rem;margin-top:7px}
+.task-state-group{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:52%}
+.task-detail h2{margin:19px 0 9px}
+.task-card .task-state-group,.task-run .task-state-group{justify-content:flex-start;max-width:none;margin:6px 0}
+.task-card>p+p{margin-top:8px}
+.task-run{margin-top:8px}
+.task-run summary{cursor:pointer}
+.task-run[open] summary{margin-bottom:9px}
+.task-run-time{font-size:.83rem}
+.task-evidence{font-size:.9rem;margin:10px 0 3px}
+.task-checks li{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:4px}
+.task-check-label{font-size:.83rem;color:var(--muted)}
+.tasks-header a:focus-visible,.tasks-main a:focus-visible,.tasks-main summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:560px){
+  .task-row{display:grid;gap:10px}
+  .task-state-group{justify-content:flex-start;max-width:none}
+  .task-row,.task-card,.task-run{padding:13px}
+}

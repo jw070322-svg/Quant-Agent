@@ -1,0 +1,7 @@
+# Local dependencies, build products and verification evidence
+/node_modules/
+/dist/
+/src/generated/
+/artifacts/
+.env
+.env.*

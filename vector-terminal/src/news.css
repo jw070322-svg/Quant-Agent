@@ -1,0 +1,98 @@
+#news-preview { margin-top: 16px; }
+#news-preview .panelhead { padding-block: 13px 10px; justify-content: flex-start; gap: 14px; }
+#news-preview .textbtn { margin-left: auto; color: var(--orange); white-space: nowrap; }
+#news-summary, #news-status, .news-meta, .news-credit {
+  font-size: .76rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#news-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#news-highlights .news-story { border-top: 0; padding: 0 20px; margin: 1px 0 15px; }
+#news-highlights .news-story + .news-story { border-left: 1px solid var(--line); }
+#news-highlights .news-headline {
+  font-size: .9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#news-desk { align-items: start; }
+.news-stream .panelhead { justify-content: flex-start; }
+#news-refresh { margin-left: auto; font-size: .8rem; }
+#news-more { display: flex; margin: 12px auto 20px; }
+.news-filters { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; padding: 0 20px; }
+.news-filters :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #424a52;
+  padding: 9px;
+  background: #111518;
+  color: var(--ink);
+  font-size: .84rem;
+  border-radius: 5px;
+}
+#news-status { padding: 12px 20px; }
+.news-story { min-width: 0; padding: 16px 20px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.news-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; }
+.news-byline { font-weight: 600; color: #efaf80; }
+.news-kind { font-size: .7rem; border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
+.news-cached { color: var(--orange); }
+.news-headline, .news-alternate {
+  display: block;
+  width: fit-content;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 580;
+  margin-top: 5px;
+  line-height: 1.45;
+}
+.news-headline::after, .news-alternate::after { content: " ↗"; font-size: .85em; color: var(--muted); }
+.news-alternate { font-size: .92rem; color: #c5cdd5; }
+.news-credit { margin-top: 6px; }
+.news-credit summary { width: fit-content; cursor: pointer; }
+.news-credit[open] summary { margin-bottom: 4px; }
+.news-credit a, .news-story :is(summary, a):hover { color: var(--orange); }
+.news-story :is(summary, a):focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.news-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  align-items: baseline;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+}
+.news-source strong { font-size: .87rem; font-weight: 550; }
+.news-source .caption { grid-column: 1 / -1; }
+.news-source .news-coverage { color: var(--ink); }
+.news-state { font-size: .75rem; color: var(--orange); }
+.news-state[data-state="Current"] { color: var(--green); }
+.news-state[data-state="Failed"] { color: var(--red); }
+.news-state[data-state="Trial"] { color: var(--muted); }
+.news-health > .caption { padding: 14px 20px; border-top: 1px solid var(--line); }
+
+@media (max-width: 960px) {
+  header { gap: 18px; }
+  header nav { gap: 14px; }
+  .brand span { display: none; }
+  #news-desk { grid-template-columns: minmax(0, 1fr); }
+  #news-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  header { flex-wrap: wrap; gap: 5px; height: auto; padding: 11px 16px 0; }
+  header nav { order: 2; width: 100%; height: 40px; justify-content: space-between; gap: 5px; }
+  header nav button { white-space: nowrap; font-size: .84rem; }
+  .headend { order: 1; }
+  #news-preview .panelhead { flex-wrap: wrap; gap: 4px; }
+  #news-summary { order: 2; width: 100%; }
+  #news-highlights, #news-sources { grid-template-columns: minmax(0, 1fr); }
+  #news-highlights .news-story { margin: 0 0 12px; padding-inline: 14px; }
+  #news-highlights .news-story + .news-story { border: 0; }
+  .news-filters { grid-template-columns: 1fr 1fr; }
+  .news-filters input { grid-column: 1 / -1; }
+  .news-filters, #news-status, .news-source, .news-story { padding-inline: 14px; }
+}
+@media (max-width: 380px) {
+  .headend .paper { display: none; }
+  header nav button { font-size: .78rem; }
+  .news-stream .panelhead { flex-wrap: wrap; }
+}
