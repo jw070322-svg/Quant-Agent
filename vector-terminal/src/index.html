@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101316"><title>Vector Terminal · Paper trading</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="news.css"><script defer src="sim.js"></script><script defer src="index-tape.js"></script><script defer src="app.js"></script><script defer src="news.js"></script></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 36" width="34" height="32" aria-hidden="true"><path fill="#ff984d" d="M0 4h9l10 19-4 9zM15 4h9l4 8-5 9zM31 4h9L26 31h-9z"/></svg>Vector<span>Terminal</span></div>
+  <nav aria-label="Primary">
+    <button data-nav="Overview" class="selected">Overview</button>
+    <button data-nav="News Desk">News Desk</button>
+    <button data-nav="Strategies">Strategies</button>
+    <button data-nav="Activity">Activity</button>
+  </nav>
+  <div class="headend"><span class="paper">Paper trading</span><button class="iconbtn" data-action="alerts" aria-label="Open risk notifications" id="bell"></button><button class="avatar" data-action="desk" title="Simulation settings">JD</button></div></header>
+<section class="index-band" aria-label="US market indices">
+  <div class="index-source"><strong>US INDICES</strong><small>Yahoo Finance</small></div>
+  <div class="index-window" tabindex="0" aria-label="Scrolling index quotes">
+    <div id="index-track"><span id="index-message">Connecting to index feed…</span></div>
+  </div>
+  <button type="button" id="index-motion" aria-label="Pause scrolling" hidden>Ⅱ</button>
+</section>
+<section class="tickers" id="tickers" aria-label="Paper desk equity quotes"></section>
+<main><section class="pagehead"><div><div class="eyeline" id="market-label"><span class="statusdot"></span> <span id="feedlabel">Connecting to Yahoo Finance</span><span class="divider">/</span> US equities</div>
+  <div class="eyeline" id="news-label" hidden>Official releases <span class="divider">/</span> Global</div>
+  <h1 id="title">Trading overview</h1></div><div class="session"><span><time id="clock"></time></span><button data-action="account" class="secondary" id="account"></button></div></section>
+<section id="overview"><div class="metrics" id="metrics"></div>
+<section id="news-preview" class="panel" aria-label="Recent official releases">
+  <div class="panelhead">
+    <h2>News Desk</h2><span id="news-summary">Loading official releases…</span>
+    <button class="textbtn" data-nav="News Desk">All releases →</button>
+  </div>
+  <div id="news-highlights"></div>
+</section>
+<div class="maingrid"><section class="panel perf"><div class="panelhead"><h2>Portfolio performance</h2><div class="segments" id="ranges"></div></div><div class="plothead"><span class="legend"><i></i>Net P&amp;L</span><span>USD</span></div><div id="chart" tabindex="0" role="img" aria-label="Net profit and loss chart. Use left and right arrows to inspect samples."></div><div class="chartfoot"><span class="live-dot" id="chart-status" hidden></span><span id="chart-source">Yahoo Finance</span> <span class="right" id="chartwindow"></span></div></section>
+<section class="panel risk"><div class="panelhead"><h2>Risk monitor</h2><button class="iconbtn" data-action="limits" aria-label="Inspect risk limits" id="riskicon"></button></div><div id="riskbody"></div></section></div></section>
+<div class="bottomgrid" id="lower"><section class="panel activity" id="activity"><div class="panelhead"><h2 id="activitytitle">Trading activity</h2><button class="textbtn" data-action="history" id="histbtn">View all</button></div><div class="tabs" id="tabs"></div><div class="tablewrap" id="table"></div></section><section class="panel strategies" id="strategies"><div class="panelhead"><h2>Strategies</h2><span class="count">03</span></div><a id="tasks-entry" class="tasks-entry" href="tasks.html"><strong>Tasks</strong><span>Review verification results and evidence</span></a><div id="stratlist"></div></section></div>
+<section id="news-desk" class="maingrid" aria-label="News Desk" hidden>
+  <section class="panel news-stream" aria-labelledby="release-title">
+    <div class="panelhead">
+      <h2 id="release-title">Latest releases</h2>
+      <span id="news-count" class="count"></span>
+      <button class="secondary" id="news-refresh" disabled>Refresh feeds</button>
+    </div>
+    <div class="news-filters">
+      <input type="search" id="news-search" aria-label="Search headlines" placeholder="Search headlines" maxlength="160">
+      <select id="news-publisher" aria-label="Filter by publisher"><option value="">All publishers</option></select>
+      <select id="news-topic" aria-label="Filter by topic"><option value="">All topics</option></select>
+    </div>
+    <p id="news-status" role="status">Loading official releases…</p>
+    <div id="news-list"></div>
+    <button class="secondary" id="news-more" hidden>Show more</button>
+  </section>
+  <aside class="panel news-health" aria-labelledby="news-health-title">
+    <div class="panelhead"><h2 id="news-health-title">Source status</h2><span class="count" id="news-health-count"></span></div>
+    <div id="news-sources"></div>
+    <p class="caption">Feed times show the last successful check. Headlines open on the publisher’s site.</p>
+  </aside>
+</section>
+<footer><span><b class="tinylogo">∨</b> Vector Terminal</span><span><span id="session-mode">Paper session</span> <span class="footsep">/</span> USD <span class="footsep">/</span> New York time</span></footer></main>
+<dialog id="drawer" aria-labelledby="dtitle"><div class="dhead"><span class="paper">Paper trading</span><button class="iconbtn" data-action="close" aria-label="Close details">✕</button></div><div id="detail"></div></dialog><div id="toast" role="status"></div>
+</body></html>

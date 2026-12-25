@@ -1,0 +1,2 @@
+open-dashboard.command text eol=lf
+open-dashboard.sh text eol=lf
